@@ -61,11 +61,12 @@ services:
       APP_LOADTEST_PAYMENT_CHECKOUT_BASE_URL: ${FRONTEND_URL:-http://localhost:8080}/checkout/loadtest
 
       APP_MEDIA_UPLOAD_DIR: /var/www/imageResource/
-      APP_MEDIA_RESOURCE_LOCATION: file:/var/www/imageResource/
+      APP_MEDIA_RESOURCE_LOCATION: file:/var/www/imageResource/,file:/var/www/seedImages/
       APP_MEDIA_PUBLIC_BASE_URL: ${FRONTEND_URL:-http://localhost:8080}/images/
 
     volumes:
       - image-data:/var/www/imageResource
+      - ./imageResource:/var/www/seedImages:ro
 
     ports:
       - "127.0.0.1:${BACKEND_PORT:-8081}:8080"
